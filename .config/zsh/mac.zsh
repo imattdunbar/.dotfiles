@@ -24,3 +24,4 @@ if [[ -r "$HOME/.orbstack/shell/init.zsh" ]]; then
 fi
 
 alias updates="bun run ~/.config/scripts/updates/index.ts"
+alias nas='bun run "$HOME/.config/scripts/nas/nas.ts"'
