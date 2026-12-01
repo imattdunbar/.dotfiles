@@ -89,6 +89,7 @@ command -v z >/dev/null && alias cd="z"
 
 # macOS
 alias disablegatekeeper="sudo spctl --master-disable"
+alias restart-now="sudo shutdown -r now"
 
 # xattr file_path
 # to check if app has com.apple.quarantine
