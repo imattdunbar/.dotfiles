@@ -51,18 +51,27 @@
       "dbhub": {
         "type": "local",
         "disabled": true,
-        "command": ["dbhub", "--transport", "stdio", "--config", "{env:HOME}/.config/opencode/dbhub.toml"]
+        "command": [
+          "dbhub",
+          "--transport",
+          "stdio",
+          "--config",
+          // If not using the env:HOME path, this path is relative to where the opencode session is opened.
+          // So most of the time the session will be in the project root, which means this would often be
+          // ".opencode/dbhub.toml" for a project specific database config.
+          "{env:HOME}/.config/opencode/dbhub.toml"
+        ]
         // https://github.com/bytebase/dbhub
+      },
+      "agent-device": {
+        "type": "local",
+        "disabled": true,
+        "command": ["agent-device", "mcp"]
       },
       "figma": {
         "type": "remote",
         "disabled": true,
         "url": "https://mcp.figma.com/mcp"
-      },
-      "paper": {
-        "type": "local",
-        "disabled": true,
-        "command": ["{env:HOME}/.paper/bin/paper", "mcp"]
       },
       "doop": {
         "type": "remote",

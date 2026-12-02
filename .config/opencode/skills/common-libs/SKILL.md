@@ -16,6 +16,7 @@ Use the relevant library index instead of a root full dump.
 - Start: https://tanstack.com/start/latest/llms.txt
 - Router: https://tanstack.com/router/latest/llms.txt
 - Query: https://tanstack.com/query/latest/llms.txt
+  - Note (TanStack Query v5.107+): `queryClient.ensureQueryData()` and `queryClient.fetchQuery()` are deprecated. Use `queryClient.query(options)` instead of `fetchQuery`, and `queryClient.query({ ...options, staleTime: 'static' })` instead of `ensureQueryData` (same for `infiniteQuery` replacing `ensureInfiniteQueryData` / `fetchInfiniteQuery`).
 
 ## Auth, database, and API
 

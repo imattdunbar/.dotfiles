@@ -16,7 +16,7 @@ const globals = {
     'wrangler'
   ],
   // Packages with install scripts that Bun must trust
-  trusted: ['@opencode/cli', 'agent-browser', 'hunkdiff']
+  trusted: ['@opencode/cli', 'agent-browser', 'agent-device', 'hunkdiff']
 }
 
 spaceLog('Running bun global package updates...')
