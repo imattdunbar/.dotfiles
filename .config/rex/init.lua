@@ -3,6 +3,11 @@ rex.bind("cmd+j", "pane.focus", { direction = "down" })
 rex.bind("cmd+k", "pane.focus", { direction = "up" })
 rex.bind("cmd+l", "pane.focus", { direction = "right" })
 
+rex.unbind("alt+cmd+[", "client.navigate.back")
+rex.unbind("alt+cmd+]", "client.navigate.forward")
+rex.bind("cmd+[", "client.navigate.back")
+rex.bind("cmd+]", "client.navigate.forward")
+
 rex.bind("cmd+d", "pane.split", { direction = "right" })
 rex.bind("cmd+shift+d", "pane.split", { direction = "down" })
 
