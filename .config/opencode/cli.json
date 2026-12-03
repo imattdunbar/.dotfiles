@@ -23,7 +23,8 @@
   "session": {
     "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "hide"
+    "thinking": "hide",
+    "new_location": "inherit"
   },
   "animations": true
 }

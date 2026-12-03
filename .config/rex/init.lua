@@ -21,7 +21,9 @@ rex.bind("cmd+shift+enter", "pane.float")
 
 rex.bind("cmd+r", "client.config.reload")
 rex.bind("cmd+shift+space", "client.palette.toggle")
+rex.unbind("cmd+p", "pane.go_to")
 rex.bind("cmd+o", "pane.go_to")
+rex.bind("cmd+p", "client.pane_header.reveal")
 rex.unbind("cmd+/", "client.sidebar.toggle")
 rex.bind("cmd+`", "client.sidebar.toggle")
 
@@ -74,7 +76,7 @@ rex.action{
 			{ "interface.tabs.color", "never" },
 			{ "interface.tabs.count", 1 },
 			{ "interface.panes.density", "comfortable" },
-			{ "interface.panes.headers", "on_hover" },
+			{ "interface.panes.headers", "hidden" },
 			{ "interface.active_panes.fade", "both" },
 			{ "interface.keyboard_trackpad.use_gestures", false },
 			{ "interface.animation.style", "snappy" },
