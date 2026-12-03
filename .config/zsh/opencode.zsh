@@ -9,9 +9,10 @@ alias ocs-stop="oc service stop"
 alias ocs-restart="oc service restart"
 alias ocs-status="oc service status"
 
+alias occ="code ~/.config/opencode"
+
 alias oc-upgrade="oc upgrade"
 alias oc-login="oc auth login"
-alias oc-config="code ~/.config/opencode"
 alias oc-auth="bun run ~/.config/scripts/oc-auth.ts"
 alias oc-db-mcp="bun run ~/.config/scripts/db-mcp.ts"
 alias oc-logs="code ~/.local/share/opencode/log"

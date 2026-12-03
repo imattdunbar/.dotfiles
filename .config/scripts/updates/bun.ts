@@ -8,6 +8,7 @@ const globals = {
     '@bytebase/dbhub',
     '@google/gemini-cli',
     '@types/bun',
+    'open-computer-use',
     'oxfmt',
     'playwriter',
     'pnpm',

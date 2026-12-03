@@ -48,6 +48,11 @@
         "command": ["playwriter"]
         // https://github.com/remorses/playwriter
       },
+      "open-computer-use": {
+        "type": "local",
+        "command": ["open-computer-use", "mcp"]
+        // https://github.com/ifuryst/open-computer-use
+      },
       "dbhub": {
         "type": "local",
         "disabled": true,
