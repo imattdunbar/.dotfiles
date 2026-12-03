@@ -11,6 +11,9 @@ rex.bind("cmd+]", "client.navigate.forward")
 rex.bind("cmd+d", "pane.split", { direction = "right" })
 rex.bind("cmd+shift+d", "pane.split", { direction = "down" })
 
+rex.unbind("cmd+-", "client.font.decrease")
+rex.unbind("cmd+=", "client.font.increase")
+rex.unbind("cmd+shift+=", "client.font.increase")
 rex.bind("cmd+-", "pane.minimize_floating")
 rex.bind("cmd+=", "pane.zoom")
 rex.bind("cmd+shift+=", "pane.zoom")
@@ -181,10 +184,10 @@ rex.bind("cmd+shift+r", function(ctx)
 	return true
 end)
 
-rex.bind("cmd+shift+t", "client.quick_terminal.toggle")
+-- The global Option+Q shortcut is set in Rex Settings > Interface > Quick Terminal.
+rex.bind("alt+q", "client.quick_terminal.toggle")
 
--- Keep the previous scratch pane shortcut as a fallback.
---[[
+-- Open a floating shell in the focused pane's current directory.
 rex.bind("cmd+shift+t", function(ctx)
 	local block_id = assert(ctx.block_id, "No focused pane")
 	local process = assert(rex.block.call(
@@ -210,7 +213,6 @@ rex.bind("cmd+shift+t", function(ctx)
 	})
 	return true
 end)
-]]
 
 rex.bind("ctrl+d", "pane.send_key", { key = "ctrl+d" })
 rex.bind("ctrl+shift+d", "pane.send_key", { key = "ctrl+shift+d" })

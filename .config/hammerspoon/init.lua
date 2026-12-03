@@ -126,7 +126,7 @@ end)
 -- 3. Standard F18-Layer Shortcuts
 -- ============================================================================
 
--- Caps + T -> Opt+Q (Ghostty quick terminal)
+-- Caps + T sends Opt+Q to open the Quick Terminal.
 K.hyperMode:bind({}, "t", function()
 	hs.eventtap.keyStroke({ "alt" }, "q", 0)
 end)
