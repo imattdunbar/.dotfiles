@@ -11,16 +11,58 @@ rex.bind("cmd+]", "client.navigate.forward")
 rex.bind("cmd+d", "pane.split", { direction = "right" })
 rex.bind("cmd+shift+d", "pane.split", { direction = "down" })
 
-rex.bind("cmd+shift+r", "client.config.reload")
-rex.bind("cmd+shift+x", "client.palette.toggle")
-rex.bind("cmd+o", "session.switch")
+rex.bind("cmd+-", "pane.minimize_floating")
+rex.bind("cmd+=", "pane.zoom")
+rex.bind("cmd+shift+=", "pane.zoom")
+rex.bind("cmd+shift+enter", "pane.float")
+
+rex.bind("cmd+r", "client.config.reload")
+rex.bind("cmd+shift+space", "client.palette.toggle")
+rex.bind("cmd+o", "pane.go_to")
 rex.unbind("cmd+/", "client.sidebar.toggle")
 rex.bind("cmd+`", "client.sidebar.toggle")
+
+rex.action{
+	name = "rename_menu",
+	title = "Rename…",
+	run = function(ctx)
+		local target = rex.ui.pick{
+			title = "Rename…",
+			items = { "Rename Session", "Rename Tab", "Rename Pane" },
+		}
+		if target == nil then return end
+
+		local args = { session_id = assert(ctx.session_id, "No active session") }
+		local method = "session.set_label"
+		if target == "Rename Pane" then
+			method = "session.set_block_label"
+			args.block_id = assert(ctx.block_id, "No focused pane")
+		elseif target == "Rename Tab" then
+			method = "session.set_window_label"
+			if ctx.block_id then
+				local pane = assert(rex.session.describe_block{ block_id = ctx.block_id })
+				args.window_id = assert(pane.block.window_id, "No active tab")
+			else
+				local view = assert(rex.session.view{})
+				args.window_id = assert(view.active_window_id, "No active tab")
+			end
+		end
+
+		local label = rex.ui.input{ title = target, placeholder = "New name", confirm = "Rename" }
+		if label == nil then return end
+
+		args.label = label
+		assert(rex.call(method, args))
+	end,
+}
+
+rex.bind("alt+r", "rename_menu")
 
 rex.action{
 	name = "setup",
 	title = "Set Up Main Session",
 	run = function(ctx, args)
+		-- Apply these preferences on each Rex client after sync.
 		local settings = {
 			{ "interface.appearance.scheme", "dark" },
 			{ "interface.toolbar.layout", "left" },
@@ -28,9 +70,12 @@ rex.action{
 			{ "interface.tab_behavior.fill", true },
 			{ "interface.tabs.color", "never" },
 			{ "interface.tabs.count", 1 },
+			{ "interface.panes.density", "comfortable" },
 			{ "interface.panes.headers", "on_hover" },
 			{ "interface.active_panes.fade", "both" },
+			{ "interface.keyboard_trackpad.use_gestures", false },
 			{ "interface.animation.style", "snappy" },
+			{ "interface.app_icon.selection", "shell" },
 			{ "interface.app_icon.show_app_icon", "dock_only" },
 
 			{ "themes.light.palette", "merino-light" },
@@ -41,11 +86,13 @@ rex.action{
 			{ "terminal.advanced_fonts.ligatures", false },
 			{ "terminal.advanced_fonts.smoothing", true },
 			{ "terminal.colors.contrast", true },
+			{ "terminal.cursor.style", "block" },
 
 			{ "remote_hosts.ssh.agent", "system" },
 
 			{ "developer.mode.enabled", true },
 			{ "developer.experimental.new_quick_switcher", true },
+			{ "developer.experimental.quick_terminal", true },
 		}
 
 		for _, setting in ipairs(settings) do
@@ -104,6 +151,40 @@ rex.bind("cmd+shift+c", function()
 	return true
 end)
 
+rex.bind("cmd+shift+o", function(ctx)
+	local block_id = assert(ctx.block_id, "No focused pane")
+	local process = assert(rex.block.call(
+		"com.superlogical.terminal", "process", {
+			block_id = block_id,
+		}
+	))
+	local cwd = process.foreground and process.foreground.cwd
+	assert(cwd, "No directory available")
+
+	local result = assert(rex.exec({ "/opt/homebrew/bin/code", cwd }))
+	assert(result.ok, result.stderr)
+	return true
+end)
+
+rex.bind("cmd+shift+r", function(ctx)
+	local block_id = assert(ctx.block_id, "No focused pane")
+	local process = assert(rex.block.call(
+		"com.superlogical.terminal", "process", {
+			block_id = block_id,
+		}
+	))
+	local cwd = process.foreground and process.foreground.cwd
+	assert(cwd, "No directory available")
+
+	local result = assert(rex.exec({ "/bin/zsh", "-i", "-c", "repo" }, { cwd = cwd }))
+	assert(result.ok, result.stderr)
+	return true
+end)
+
+rex.bind("cmd+shift+t", "client.quick_terminal.toggle")
+
+-- Keep the previous scratch pane shortcut as a fallback.
+--[[
 rex.bind("cmd+shift+t", function(ctx)
 	local block_id = assert(ctx.block_id, "No focused pane")
 	local process = assert(rex.block.call(
@@ -129,6 +210,7 @@ rex.bind("cmd+shift+t", function(ctx)
 	})
 	return true
 end)
+]]
 
 rex.bind("ctrl+d", "pane.send_key", { key = "ctrl+d" })
 rex.bind("ctrl+shift+d", "pane.send_key", { key = "ctrl+shift+d" })
