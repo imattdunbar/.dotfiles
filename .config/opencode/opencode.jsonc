@@ -77,6 +77,11 @@
         "type": "remote",
         "disabled": true,
         "url": "https://doop.design/mcp"
+      },
+      "notion": {
+        "type": "remote",
+        "disabled": true,
+        "url": "https://mcp.notion.com/mcp"
       }
     }
   }
