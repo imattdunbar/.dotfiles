@@ -10,7 +10,6 @@ export const models: ModelPreference[] = [
   { providerID: 'openai', id: 'gpt-6.1-sol' },
   { providerID: 'openai', id: 'gpt-6.1-terra' },
   { providerID: 'openai', id: 'gpt-6-luna' },
-  { providerID: 'openai', id: 'gpt-6-astra' },
 
   // Claude Agent
   { providerID: 'claude-agent', id: 'opus' },

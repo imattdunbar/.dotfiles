@@ -1,6 +1,17 @@
 {
   "default_agent": "plan",
   "model": "openai/gpt-6.2-sol",
+  "providers": {
+    "openai": {
+      "models": {
+        "gpt-6.2-astra": {
+          "variants": [
+            { "id": "fast", "body": { "service_tier": "priority" } }
+          ]
+        }
+      }
+    }
+  },
   "agents": {
     "plan": {
       "mode": "primary",
