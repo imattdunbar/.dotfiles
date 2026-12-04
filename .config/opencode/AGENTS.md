@@ -35,6 +35,7 @@ When I say "per the standard", "check compliance", or "my preferences", review a
 
 ## Work
 
+- When I mention dotfiles, read `~/.config/AGENTS.md` for the repository setup and commands.
 - Read related files before editing.
 - Preserve local style, structure, naming, logs, and comments.
 - Local project conventions override these defaults.
