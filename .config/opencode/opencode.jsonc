@@ -4,10 +4,18 @@
   "providers": {
     "openai": {
       "models": {
-        "gpt-6.2-astra": {
-          "variants": [
-            { "id": "fast", "body": { "service_tier": "priority" } }
-          ]
+        "gpt-6.2-astra-fast": {
+          "name": "GPT-6.2 Astra Fast",
+          "modelID": "gpt-6.2-astra",
+          "body": { "service_tier": "priority" },
+          "capabilities": {
+            "tools": true,
+            "freeform": ["text", "lark", "regex"],
+            "input": ["text", "image", "pdf"],
+            "output": ["text"],
+            "temperature": false
+          },
+          "limit": { "context": 400000, "input": 272000, "output": 128000 }
         }
       }
     }
