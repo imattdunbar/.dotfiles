@@ -126,6 +126,11 @@ end)
 -- 3. Standard F18-Layer Shortcuts
 -- ============================================================================
 
+-- Caps + R sends F20 to toggle Hex.
+K.hyperMode:bind({}, "r", function()
+	hs.eventtap.keyStroke({}, "f20", 0)
+end)
+
 -- Caps + T sends Opt+Q to open the Quick Terminal.
 K.hyperMode:bind({}, "t", function()
 	hs.eventtap.keyStroke({ "alt" }, "q", 0)
