@@ -21,3 +21,10 @@ Use paths relative to `$HOME` with this command. Run the alias from `$HOME` to u
 - `dotfiles status` hides untracked files by default. To see them for a specific path, use `dotfiles status --untracked-files=all -- <path>`.
 - Do not stage all of `$HOME`. Commit, pull, or push only if I ask.
 - Avoid `dotfiles-update` (commits tracked changes and pushes), `dotfiles-reset` (hard reset), and `dotfiles-squash` (rewrites history) unless I request those effects.
+
+## OpenCode
+
+- `~/.config/opencode/opencode.jsonc` sets the default model and loads the local `oc-dunbar` plugin. `~/.config/opencode/cli.json` holds terminal preferences.
+- The plugin filters the provider catalog to the models in `~/.config/scripts/oc-dunbar/models.ts`. Its TUI part has no active features.
+- To enable a model, add `{ providerID: 'openai', id: 'gpt-6.2-astra' }` to that list with the exact provider and model IDs.
+- To change the default, set `model` in `opencode.jsonc` to `providerID/modelID`.
