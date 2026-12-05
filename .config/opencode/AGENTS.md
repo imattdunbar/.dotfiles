@@ -74,6 +74,7 @@ When I say "per the standard", "check compliance", or "my preferences", review a
 - Do not create npm, Yarn, or pnpm lockfiles in Bun projects.
 - Check installed dependency versions before using library APIs.
 - Prefer existing dependencies over new dependencies.
+- Never patch npm packages, regardless of the package manager.
 
 ## Code
 
