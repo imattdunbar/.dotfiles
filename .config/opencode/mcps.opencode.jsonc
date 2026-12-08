@@ -19,10 +19,10 @@
         "disabled": false,
         "url": "https://mcp.figma.com/mcp"
       },
-      "paper": {
+      "agent-device": {
         "type": "local",
         "disabled": false,
-        "command": ["{env:HOME}/.paper/bin/paper", "mcp"]
+        "command": ["agent-device", "mcp"]
       },
       "doop": {
         "type": "remote",
