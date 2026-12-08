@@ -66,46 +66,6 @@
         "type": "local",
         "command": ["playwriter"]
         // https://github.com/remorses/playwriter
-      },
-      "open-computer-use": {
-        "type": "local",
-        "command": ["open-computer-use", "mcp"]
-        // https://github.com/ifuryst/open-computer-use
-      },
-      "dbhub": {
-        "type": "local",
-        "disabled": true,
-        "command": [
-          "dbhub",
-          "--transport",
-          "stdio",
-          "--config",
-          // If not using the env:HOME path, this path is relative to where the opencode session is opened.
-          // So most of the time the session will be in the project root, which means this would often be
-          // ".opencode/dbhub.toml" for a project specific database config.
-          "{env:HOME}/.config/opencode/dbhub.toml"
-        ]
-        // https://github.com/bytebase/dbhub
-      },
-      "agent-device": {
-        "type": "local",
-        "disabled": true,
-        "command": ["agent-device", "mcp"]
-      },
-      "figma": {
-        "type": "remote",
-        "disabled": true,
-        "url": "https://mcp.figma.com/mcp"
-      },
-      "doop": {
-        "type": "remote",
-        "disabled": true,
-        "url": "https://doop.design/mcp"
-      },
-      "notion": {
-        "type": "remote",
-        "disabled": true,
-        "url": "https://mcp.notion.com/mcp"
       }
     }
   }
