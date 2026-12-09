@@ -5,6 +5,7 @@ import { spaceLog } from '../util'
 const globals = {
   packages: [
     '@anthropic-ai/claude-code',
+    '@openai/codex',
     '@bytebase/dbhub',
     '@google/gemini-cli',
     '@types/bun',

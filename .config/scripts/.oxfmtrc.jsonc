@@ -1,0 +1,21 @@
+{
+  // Copy of ~/.oxfmtrc.jsonc, so these scripts keep their format without the home fallback.
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "none",
+  "semi": false,
+  "printWidth": 120,
+  "sortTailwindcss": true,
+  "sortPackageJson": false,
+  // Generated files are never worth formatting, anywhere.
+  "ignorePatterns": [
+    // Tanstack Gen Router
+    "**/*.gen.ts",
+    // Uniwind Expo
+    "**/uniwind-types.d.ts",
+    // Drizzle migrations
+    "**/migrations/**/*.json",
+    // iOS asset catalogs
+    "**/Assets.xcassets/**"
+  ]
+}

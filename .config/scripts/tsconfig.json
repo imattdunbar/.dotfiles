@@ -5,6 +5,8 @@
     "module": "Preserve",
     "moduleResolution": "Bundler",
     "noEmit": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "@opentui/react",
     "strict": true,
     "skipLibCheck": true,
     "types": ["bun", "node", "@jxa/global-type"]
