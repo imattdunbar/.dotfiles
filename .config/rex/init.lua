@@ -25,7 +25,7 @@ rex.unbind("cmd+p", "pane.go_to")
 rex.bind("cmd+o", "pane.go_to")
 rex.bind("cmd+e", "client.pane_header.reveal")
 rex.unbind("cmd+/", "client.sidebar.toggle")
-rex.bind("cmd+`", "client.sidebar.toggle")
+rex.bind("cmd+s", "client.sidebar.toggle")
 
 rex.action{
 	name = "rename_menu",
