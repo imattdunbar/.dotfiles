@@ -9,10 +9,18 @@ new pane beside the human, which is how you show a page next to the
 conversation. A path to a local html file works the same as a url, so writing a
 page and opening it is a way to show something you built.
 
-When the user asks for a visual, create a standalone HTML file in a temporary
-directory. Load Tailwind from `https://cdn.tailwindcss.com`. Load Inter from
-Google Fonts and apply it to the page. Open the file with
-`terminal-browser open "$html" --split right`, where `$html` is the absolute path.
+When the user asks for a visual, load and follow the `single-html-file` skill
+(`../single-html-file/SKILL.md`) to generate the standalone HTML file
+(defaulting to a temporary directory unless they ask otherwise), then open it
+with `terminal-browser open "$html" --split right`, where `$html` is the
+absolute path.
+
+If `terminal-browser` fails with `rex block ls --json requires one session`
+(e.g., multiple Rex sessions are running or `REX_SESSION` isn't set), find the
+session owning your current `$REX_BLOCK` (or fall back to the active window's
+`focused_block_id` if `$REX_BLOCK` is stale) using `rex session ls --json` and
+`rex window ls -s <session> --json`, then prefix the command with
+`REX_SESSION=<session_id> REX_BLOCK=<block_id>`.
 
 `terminal-browser ls` shows the browsers and tabs in this terminal tab, with the
 tab ids the other commands take.
