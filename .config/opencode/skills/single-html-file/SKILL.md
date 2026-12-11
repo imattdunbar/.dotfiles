@@ -15,6 +15,8 @@ file.
 ## Stack & Styling
 
 - Load Tailwind CSS via `<script src="https://cdn.tailwindcss.com"></script>`.
+  If custom CSS controls base styles, set `tailwind.config = { corePlugins: { preflight: false } }`
+  immediately after the script. A late reset can override headings and buttons on tab changes.
 - Load `Inter` (and `JetBrains Mono` when displaying code/identifiers) from
   Google Fonts and apply `Inter` to `body`.
 - **Dark mode by default:** Always design and style in dark mode (`<html class="dark">`,
@@ -23,6 +25,13 @@ file.
   unless the user explicitly asks for light mode.
 - Keep layouts minimal, scannable, and executive-ready: clear hierarchy,
   generous whitespace, responsive grids/cards, and zero visual clutter.
+
+## Code Blocks
+
+Prefer Highlight.js at export time. Load the required grammars and use
+`hljs.highlight(source, { language }).value` inside `<pre><code>`. Inline a dark
+theme such as GitHub Dark so colors work offline. For unsupported languages,
+use escaped plain text. Add a file path and a Copy button for reusable snippets.
 
 ## Output Location
 
