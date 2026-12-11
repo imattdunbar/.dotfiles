@@ -5,6 +5,7 @@ type ModelPreference = {
 
 export const models: ModelPreference[] = [
   // OpenAI
+  { providerID: 'openai', id: 'gpt-6.3-astra' },
   { providerID: 'openai', id: 'gpt-6.2-astra' },
   { providerID: 'openai', id: 'gpt-6.2-astra-fast' },
   { providerID: 'openai', id: 'gpt-6.2-sol' },
