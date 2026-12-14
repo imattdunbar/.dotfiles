@@ -44,6 +44,9 @@ When I say "per the standard", "check compliance", or "my preferences", review a
 - Do not add dependencies, configuration, or compatibility code without a concrete need.
 - Do not revert changes that you did not make.
 - Ask before destructive actions. Otherwise, execute the request.
+- Write temporary files and research notes to a system temporary directory.
+- Save only requested deliverables in the workspace.
+- Apply these rules to all skills and subagents.
 
 ## Subagents
 
