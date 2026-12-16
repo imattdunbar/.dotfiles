@@ -43,8 +43,17 @@ use escaped plain text. Add a file path and a Copy button for reusable snippets.
 
 ## Preview Behavior
 
-- Do **not** automatically open `terminal-browser` when only this skill is
-  invoked — create the file and return its clickable path.
+- If the user only invokes this skill, do **not** open `terminal-browser`.
 - If the user also invokes `terminal-browser` or asks for a side-by-side
   preview, follow the `terminal-browser` skill (`../terminal-browser/SKILL.md`)
   to open the generated file.
+
+## Final Response
+
+Put the absolute file path on its own line in a fenced `text` block. Do not
+use a Markdown link or a `file://` URL for the path. OpenCode's TUI rejects
+local link targets.
+
+```text
+/tmp/example.html
+```

@@ -36,6 +36,16 @@
         "command": ["open-computer-use", "mcp"]
         // https://github.com/ifuryst/open-computer-use
       },
+      "fly": {
+        "type": "remote",
+        "disabled": true,
+        "url": "https://mcp.fly.io"
+      },
+      "cloudflare": {
+        "type": "remote",
+        "disabled": true,
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
       // -- Work --
       "figma": {
         "type": "remote",
