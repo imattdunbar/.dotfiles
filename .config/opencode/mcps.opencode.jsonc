@@ -26,6 +26,11 @@
         "url": "https://doop.design/mcp"
       },
       // -- Misc --
+      "aside": {
+        "type": "local",
+        "disabled": true,
+        "command": ["aside", "mcp"]
+      },
       "agent-device": {
         "type": "local",
         "disabled": false,
