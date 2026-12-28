@@ -20,6 +20,7 @@ fi
 
 path=(
   "$HOME/.local/bin"
+  "$HOME/.blood/bin"
   "${path[@]}"
   "$HOME/.bun/bin"
   "$HOME/go/bin"
